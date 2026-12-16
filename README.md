@@ -1,118 +1,101 @@
-# Retail Analytics: Driving £350K Revenue Opportunity via RFM Segmentation & Product Bundling
-![SQL](https://img.shields.io/badge/SQL-336791?style=flat&logo=postgresql&logoColor=white)
+# Retail RFM segmentation — personal project on the public UCI Online Retail dataset
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
 ![R](https://img.shields.io/badge/R-276DC3?style=flat&logo=r&logoColor=white)
 ![Tableau](https://img.shields.io/badge/Tableau-E97627?style=flat&logo=tableau&logoColor=white)
-![RFM](https://img.shields.io/badge/RFM_Segmentation-£350K_Opportunity-green?style=flat)
 
-- Identified 41.5x-lift product bundles through SQL/R analysis of 540K+ transactions, enabling targeted retention strategies.
+A personal project on the public UCI Online Retail dataset. The figures below describe that dataset only and can be recalculated from the files in this repo. No revenue opportunity or business result is claimed.
 
-## **Dashboard Summary**  
-- Interactive Tableau dashboard (linked [here](https://public.tableau.com/views/RetailAnalyticsDashboard_17463450746120/RetailAnalyticsDashboard?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link))  unifies key metrics, filters by RFM segments, bundles, and country.
+## **Dashboard**
+Interactive Tableau dashboard of the charts below (linked [here](https://public.tableau.com/views/RetailAnalyticsDashboard_17463450746120/RetailAnalyticsDashboard?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)).
 
-![Alt image](https://raw.githubusercontent.com/anijic/Retail_Analytics_Repo/master/Visualizations/Retail%20Analytics%20Dashboard.png)
+![Retail Analytics Dashboard](Visualizations/Retail%20Analytics%20Dashboard.png)
 
-## **Technical Execution**  
-- **SQL** : Complex RFM segmentation using window functions  
-- **R** : Market basket analysis (arules package) with 41.5x bundle lift  
-- **Tableau** : Dynamic dashboard with parameter-driven filters (30% faster decisions).
+## **What was done**
+- **SQL**: data cleaning and preparation (MySQL)
+- **R**: exploratory analysis, market-basket analysis (`arules` package) and RFM segmentation
+- **Tableau**: dashboard and charts
 
----
-
-## **Business Impact**  
-- Proposed bundling strategy for £5.4K avg-spend "Champion" cohort  
-- Estimated a £350K revenue opportunity from public-dataset segmentation and product-bundling analysis  
-- Illustrative strategic actions: 10% discount bundles and VIP early access  
+## **Tools**
+- **SQL (MySQL Workbench)**: data cleaning and preparation
+- **R (RStudio)**: exploratory analysis, market-basket analysis and RFM segmentation
+- **Tableau**: dashboard
+- **GitHub**: documentation and version control
 
 ---
 
-## **Project Goal & Context**  
-This public-data demonstration applies RFM segmentation and market-basket analysis to the UCI Online Retail dataset, which contains more than 500,000 transaction records. The objective is to show how a retail analytics workflow can identify customer segments, product-bundling opportunities, and revenue-growth hypotheses.
+## **Data**
+- Cleaned over **540K raw rows** of retail line items and kept December 2010 to November 2011
+- Removed cancelled orders, rows with missing critical fields, outliers and duplicates
+- Created additional fields: `InvoiceYearMonth`, `TotalSpent`, `RFM Group` and `ProductBundle`
+
+## **Method**
+1. Cleaned the data in SQL and exported it as a .csv file
+2. Explored it in R, then ran the market-basket analysis and the RFM segmentation
+3. Exported the results for Tableau and built the dashboard
 
 ---
 
-## **Tools & Technologies**  
-- **SQL (MySQL Workbench)** : for data cleaning and preparation  
-- **R (RStudio)** : for EDA, Market Basket Analysis, and RFM segmentation  
-- **Tableau Desktop** : for building business dashboards  
-- **GitHub** : for documentation and version control  
-
----
-
-## **Data Overview**  
-- Cleaned over **540K raw records** from a retail dataset  
-- Removed cancelled orders, rows with missing critical fields, outliers, and duplicates  
-- Created additional fields: `InvoiceYearMonth`, `TotalSpent`, `RFM Group`, and `ProductBundle`  
-
----
-
-## **Methodology**  
-1. Cleaned data in SQL and exported as .csv file    
-2. Prepared output files for Tableau  
-3. Designed and exported final visualizations and dashboard to Tableau public  
-4. Translated segment and product-affinity results into illustrative retention and bundling recommendations  
-
----
-
-## **Key Visualizations & Insights**
+## **Charts**
 
 ### **1. Monthly Revenue Trend**
-- November 2011 recorded **£1.05M**, a 75% increase vs. monthly average, ideal for **seasonal promotions**.
-  
-![Alt image](https://raw.githubusercontent.com/anijic/Retail_Analytics_Repo/master/Visualizations/Monthly%20Revenue%20Trend.png)
+November 2011 is the month with the highest revenue: **£1.05M**.
+
+![Monthly Revenue Trend](Visualizations/Monthly%20Revenue%20Trend.png)
 
 ### **2. Product Bundles (Top 5)**
-- Horizontal bar chart highlighting bundles like *Poppy’s Playhouse* and *Regency Teacup Sets* that outperform standalone products.
-  
-![Alt image](https://raw.githubusercontent.com/anijic/Retail_Analytics_Repo/master/Visualizations/Product%20Bundles.png)
+The five product rules seen in the most invoices (by count), all Regency teacup sets.
+
+![Product Bundles](Visualizations/Product%20Bundles.png)
 
 ### **3. Regional Bundle Sales**
-- Shows bundle performance by country, *UK* dominates volume and revenue, while *Germany* and *Netherlands* show niche interest.
-  
-![Alt image](https://raw.githubusercontent.com/anijic/Retail_Analytics_Repo/master/Visualizations/Regional%20Bundle%20Sales.png)
+The *UK* has the highest bundle sales by far.
+
+![Regional Bundle Sales](Visualizations/Regional%20Bundle%20Sales.png)
+
+Bundle sales only, in the 10 countries with the highest revenue. Japan and Sweden, both in the top 10, bought no bundled products, so 8 countries show.
 
 ### **4. Volume vs. Revenue**
-- Items like *World War 2 Gliders* lead in volume but not revenue. *Regency Cakestand* leads revenue despite moderate volume, supports value-based bundling.
-  
-![Alt image](https://raw.githubusercontent.com/anijic/Retail_Analytics_Repo/master/Visualizations/Volume%20vs.%20Revenue.png)
+The ten products with the highest revenue, with their units sold; *Regency Cakestand* leads revenue.
 
-### **5. RFM Scatter Plot**
-- Segments customers into 6 groups (e.g., Champions, At Risk) using **Recency, Frequency, and Monetary** scores.
-  
-![Alt image](https://raw.githubusercontent.com/anijic/Retail_Analytics_Repo/master/Visualizations/RFM%20Segments.png)
+![Volume vs. Revenue](Visualizations/Volume%20vs.%20Revenue.png)
+
+### **5. RFM Segments**
+Customers in 6 groups (for example Champions, At Risk) by **Recency, Frequency and Monetary** scores.
+
+![RFM Segments](Visualizations/RFM%20Segments.png)
 
 ### **6. Top 3 Products in Peak Month**
-- Horizontal bar chart showing best-sellers for November: *Rabbit Night Light*, *Paper Chain Kit*, and *Regency Cakestand*.
-  
-![Alt image](https://raw.githubusercontent.com/anijic/Retail_Analytics_Repo/master/Visualizations/Sheet%20Top%203%20Peak%20Month%20Products.png)
+The three products with the highest revenue in November 2011: *Rabbit Night Light*, *Paper Chain Kit* and *Regency Cakestand*.
+
+![Top 3 Products in Peak Month](Visualizations/Sheet%20Top%203%20Peak%20Month%20Products.png)
 
 ---
 
-## **Key Findings**  
-- **63.8%** of customers made repeat purchases  
-- **Top revenue month:** November 2011 (**£1.05M**)  
-- **Top product by volume:** World War 2 Gliders (**52,956 units**)  
-- **Top product by revenue:** Regency Cakestand (**£137,707**)  
+## **Findings in this dataset**
+- **63.8%** of customers made more than one purchase
+- **Top month by revenue:** November 2011 (**£1.05M**)
+- **Top product by volume:** World War 2 Gliders (**52,956 units**)
+- **Top product by revenue:** Regency Cakestand (**£137,707**)
+- **Champions** (910 customers) spent £5.4K each on average over the 12 months
+- **Strongest product pair:** lift 41.5 for one product pair, in 248 of 17,440 invoices, confidence 0.80 (`arules`, section 9 of the .Rmd file)
+
+## **What the method could be used for**
+Ideas to test, not results: offers for product pairs that are often bought together, and different messages for different RFM groups.
 
 ---
 
-## **Conclusion**  
-This project demonstrates how combining product affinity analysis with customer segmentation enables targeted pricing strategies, bundling, and retention efforts. Visual insights and business logic illustrate how these methods could support revenue growth in a comparable retail business. The methodologies used here—specifically RFM segmentation for customer cohort identification and market basket analysis for product affinity—provide a scalable framework for driving data-driven growth in mid-market retail environments.
-
----
-
-## **Replication Instructions**  
+## **How to repeat it**
 #### SQL (MySQL Workbench)
-- Run `01_import_data.sql` to set up the database, create base table, and bulk-load the raw .csv file  
-- Run `02_clean_data.sql` to  Clean and standardize the imported data.
-- Run `03_finalize_and_export.sql` to export the cleaned dataset.
+- Run `01_import_data.sql` to set up the database, create the base table and load the raw .csv file
+- Run `02_clean_data.sql` to clean and standardize the data
+- Run `03_finalize_and_export.sql` to export the cleaned dataset
 #### R (RStudio)
-- Run `EDA & Advanced Analysis.Rmd` to perform EDA, Market Basket Analysis, and RFM segmentation.
+- Put the exported .csv next to `EDA & Advanced Analysis.Rmd` and run the .Rmd file
 #### Tableau
-- Open Open `Retail Analytics Dashboard.twbx` and connect to `online_retail_viz_ready.csv`, `rfm_summary.csv` and filtered_rules.csv.
+- Open `Retail Analytics Dashboard.twbx`, or connect to `online_retail_viz_ready.csv`, `rfm_summary.csv` and `filtered_rules.csv`
 
 ---
 
-## **References**  
-- UCI Machine Learning Repository – 'Online Retail' Dataset (linked [here](https://archive.ics.uci.edu/dataset/352/online+retail))  
-- Association Rules via `arules` R package  
-- RFM segmentation framework adapted from industry best practices
+## **References**
+- UCI Machine Learning Repository: Online Retail dataset (linked [here](https://archive.ics.uci.edu/dataset/352/online+retail))
+- `arules` R package for association rules

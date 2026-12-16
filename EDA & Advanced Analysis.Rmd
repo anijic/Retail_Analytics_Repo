@@ -28,7 +28,7 @@ library(tidyverse)
 Read the cleaned CSV into a `data.table`.
 
 ```{r}
-online_retail <- fread("C:/Users/ADM1N/Desktop/UK_Retail_Analytics/online_retail_cleaned.csv", header = TRUE, fill = Inf)
+online_retail <- fread("online_retail_cleaned.csv", header = TRUE, fill = Inf)
 ```  
 
 ## 3. Inspect Data
@@ -294,7 +294,7 @@ print(rfm_summary)
 ### Save the RFM summary and rules for dashboarding
 
 ```{r}
-fwrite(rfm_summary, "C:/Users/ADM1N/Desktop/UK_Retail_Analytics/rfm_summary.csv")
-fwrite(rules_df, "C:/Users/ADM1N/Desktop/UK_Retail_Analytics/filtered_rules.csv")
-fwrite(online_retail, "C:/Users/ADM1N/Desktop/UK_Retail_Analytics/online_retail_viz_ready.csv")
+fwrite(rfm_summary, "rfm_summary.csv")
+fwrite(rules_df, "filtered_rules.csv")
+fwrite(online_retail, "online_retail_viz_ready.csv")
 ```  
